@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Ticket | Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Buy Your Ticket</h2>
+                <p class="text-muted">Choose the ticket type that fits your experience.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="row g-4 mb-4">
+                {% for ticket in ticket_types %}
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-4">
+                        <div class="card-body text-center">
+                            <h4 class="fw-bold">{{ ticket.name }}</h4>
+                            <p class="text-muted mb-3">Premium access for the event</p>
+                            <h3 class="text-danger fw-bold">#{{ "{:,.0f}".format(ticket.price) }}</h3>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Ticket Type</label>
+                            <select class="form-select" name="ticket_type" required>
+                                <option value="">Select ticket type</option>
+                                {% for ticket in ticket_types %}
+                                <option value="{{ ticket.name }}">{{ ticket.name }} - #{{ "{:,.0f}".format(ticket.price) }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Quantity</label>
+                            <input type="number" class="form-control" name="quantity" min="1" value="1" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100">Proceed</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

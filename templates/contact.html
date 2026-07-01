@@ -1,0 +1,134 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Contact Us - Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold">
+            Contact Us
+        </h1>
+
+        <p class="lead">
+            We'd love to hear from you.
+        </p>
+
+    </div>
+
+    <!-- Contact Information -->
+
+    <div class="row g-4">
+
+        <!-- Contact Card -->
+        <div class="col-lg-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <div class="card-body p-4">
+
+                    <h3 class="card-title mb-3">
+                        Get in Touch
+                    </h3>
+
+                    <p>
+                        For athlete registration, sponsorship inquiries,
+                        media partnerships, volunteer opportunities, or
+                        general questions, contact our organizing team.
+                    </p>
+
+                    <hr>
+
+                    <p class="mb-3">
+                        <strong>Email</strong><br>
+                        info@josxtremesports.com
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Phone</strong><br>
+                        +234 XXX XXX XXXX
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Social Media Card -->
+        <div class="col-lg-6">
+
+            <div class="card shadow h-100 border-0">
+
+                <div class="card-body p-4">
+
+                    <h3 class="card-title mb-3">
+                        Stay Connected
+                    </h3>
+
+                    <p>
+                        Follow us for athlete spotlights, event
+                        announcements, registration updates,
+                        countdowns, and behind-the-scenes content.
+                    </p>
+
+                    <div class="d-grid gap-2 mt-4">
+
+                        <a href="#" class="btn btn-outline-dark">
+                            Facebook
+                        </a>
+
+                        <a href="#" class="btn btn-outline-danger">
+                            Instagram
+                        </a>
+
+                        <a href="#" class="btn btn-outline-primary">
+                            X (Twitter)
+                        </a>
+
+                        <a href="#" class="btn btn-outline-success">
+                            WhatsApp Channel
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Call to Action -->
+
+    <div class="text-center mt-5">
+
+        <h3 class="fw-bold">
+            Ready to Join the Challenge?
+        </h3>
+
+        <p class="mb-4">
+            Register today and become part of Nigeria's premier strength competition.
+        </p>
+
+        <a href="{{ url_for('register.register') }}"
+           class="btn btn-danger btn-lg me-2">
+            Register as an Athlete
+        </a>
+
+        <a href="{{ url_for('sponsors.sponsors') }}"
+           class="btn btn-dark btn-lg">
+            Become a Sponsor
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,12 @@
+flask-login
+Flask==2.3.3
+gunicorn==22.0.0
+python-dotenv
+pymongo
+flask_pymongo
+flask_bcrypt
+jwt
+requests
+flask-cors
+cloudinary
+apscheduler

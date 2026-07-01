@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Jos Xtreme Sports 2026{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+
+        <div class="container">
+
+            <a class="navbar-brand fw-bold text-danger"
+               href="{{ url_for('index.index') }}">
+                JOS XTREME SPORTS
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{{ url_for('index.index') }}">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{{ url_for('about.about') }}">
+                            About
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        {% if session.get("logged_in") %}
+                            <span class="nav-link">Hi, {{session["first_name"] }}</span>
+                        
+                        <a class="nav-link"
+                        href="{{url_for('logout.logout')}}">Logout</a>
+                        {% else %}
+                        
+                        <a class="nav-link"
+                        href="{{url_for('login.login')}}">Login</a>
+                        
+                        <a class="nav-link"
+                           href="{{ url_for('register.register') }}">
+                            Register
+                        </a>
+                        {% endif %}
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{{ url_for('ticket.ticket') }}">
+                            Tickets
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{{ url_for('sponsors.sponsors') }}">
+                            Sponsors
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{{ url_for('contact.contact') }}">
+                            Contact
+                        </a>
+                    </li>
+
+                </ul>
+
+                <a href="{{ url_for('ticket.ticket') }}"
+                   class="btn btn-danger ms-lg-3">
+                    Buy VIP Ticket
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= CONTENT ================= -->
+
+    <main class="py-5">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="bg-dark text-light pt-5 pb-3 mt-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- Brand -->
+
+                <div class="col-md-4 mb-4">
+
+                    <h4 class="text-danger fw-bold">
+                        Jos Xtreme Sports
+                    </h4>
+
+                    <p>
+                        Strength Beyond Limits.
+                    </p>
+
+                    <p>
+                        Nigeria's premier strength and endurance competition.
+                    </p>
+
+                </div>
+
+                <!-- Quick Links -->
+
+                <div class="col-md-4 mb-4">
+
+                    <h5>Quick Links</h5>
+
+                    <ul class="list-unstyled">
+
+                        <li>
+                            <a class="text-light text-decoration-none"
+                               href="{{ url_for('index.index') }}">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-light text-decoration-none"
+                               href="{{ url_for('about.about') }}">
+                                About
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-light text-decoration-none"
+                               href="{{ url_for('register.register') }}">
+                                Register
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-light text-decoration-none"
+                               href="{{ url_for('ticket.ticket') }}">
+                                Tickets
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="text-light text-decoration-none"
+                               href="{{ url_for('sponsors.sponsors') }}">
+                                Sponsors
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Contact -->
+
+                <div class="col-md-4 mb-4">
+
+                    <h5>Contact</h5>
+
+                    <p class="mb-1">
+                        📧 info@josxtremesports.com
+                    </p>
+
+                    <p class="mb-1">
+                        📞 +234 XXX XXX XXXX
+                    </p>
+
+                    <p class="mb-0">
+                        📍 Jos, Plateau State, Nigeria
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="text-center">
+
+                <small>
+
+                    &copy; {{ current_year }}
+                    Jos Xtreme Sports.
+                    All Rights Reserved.
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+</html>

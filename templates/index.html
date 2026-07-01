@@ -1,0 +1,319 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Homepage - Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="container text-center text-white">
+
+        <h1 class="display-2 fw-bold">
+            JOS XTREME SPORTS 2026
+        </h1>
+
+        <p class="lead">
+            Strength Beyond Limits
+        </p>
+
+        <p class="fs-4">
+            One Stage. One Champion. Unlimited Possibilities.
+        </p>
+
+        <div class="mt-4">
+
+        {% if session.get("logged_in") %}
+        <span class="btn btn-outline-light btn-lg">Hi, {{session["first_name"] }}</span>
+                        
+    
+        {% else %}
+            
+
+            <a href="{{ url_for('register.register') }}"
+               class="btn btn-danger btn-lg me-3">
+                Register Now
+            </a>
+            {% endif %}
+        
+
+            <a href="{{ url_for('ticket.ticket') }}"
+               class="btn btn-outline-light btn-lg">
+                Buy Ticket
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- About -->
+<section class="container mb-5">
+
+    <div class="row">
+
+        <div class="col-lg-8 mx-auto text-center">
+
+            <h2 class="fw-bold mb-3">
+                About the Competition
+            </h2>
+
+            <p class="lead">
+                Jos Xtreme Sports 2026 is a premier strength and endurance
+                competition bringing together athletes, fitness enthusiasts,
+                sponsors and spectators for an unforgettable showcase of
+                power, determination and excellence.
+            </p>
+
+            <div class="row mt-4">
+
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-body">
+
+                            <h5>Date</h5>
+
+                            <p>August 2026</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-body">
+
+                            <h5>Location</h5>
+
+                            <p>Jos, Plateau State, Nigeria</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Why Attend -->
+
+<section class="container mb-5">
+
+    <h2 class="text-center fw-bold mb-4">
+
+        Why Attend?
+
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>🏆 Compete</h5>
+
+                    <p>
+                        Win cash prizes, medals and trophies.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>💪 Discover Talent</h5>
+
+                    <p>
+                        Meet Nigeria's upcoming strength athletes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>🤝 Network</h5>
+
+                    <p>
+                        Connect with gyms, sponsors and fitness brands.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>🔥 Experience</h5>
+
+                    <p>
+                        Witness thrilling strength challenges and live
+                        entertainment.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Competition Events -->
+
+<section class="container mb-5">
+
+    <h2 class="text-center fw-bold mb-4">
+
+        Competition Events
+
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        Deadlift Challenge
+                    </h4>
+
+                    <p class="card-text">
+                        Test your raw pulling power against top competitors.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>
+                        Bench Press Challenge
+                    </h4>
+
+                    <p>
+                        Demonstrate upper-body strength and technique.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>
+                        Squat Challenge
+                    </h4>
+
+                    <p>
+                        Showcase power, stability and endurance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+       <div class="col-lg-4 col-md-6">
+
+            <div class="card h-100 shadow"> 
+
+                <div class="card-body"> 
+
+                    <h4>
+                        Tire Flip Challenge
+                    </h4>
+
+                    <p>
+                        A crowd-favorite event testing functional strength.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card h-100 shadow">
+
+                <div class="card-body">
+
+                    <h4>
+                        Car Pull Challenge
+                    </h4>
+
+                    <p>
+                        Pull a vehicle over a designated distance against
+                        the clock.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

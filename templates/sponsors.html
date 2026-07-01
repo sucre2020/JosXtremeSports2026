@@ -1,0 +1,223 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Sponsors - Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold">
+            Partner With Us
+        </h1>
+
+        <p class="lead">
+            Invest in strength. Inspire excellence. Grow your brand.
+        </p>
+
+    </div>
+
+    <!-- Intro -->
+
+    <div class="row justify-content-center mb-5">
+
+        <div class="col-lg-9">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body p-4">
+
+                    <p class="lead mb-0">
+                        Jos Xtreme Sports 2026 offers businesses a unique
+                        opportunity to connect with athletes, fitness
+                        enthusiasts, families, and the wider community.
+                        Showcase your brand while supporting health,
+                        youth development, and sports tourism.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Sponsorship Packages -->
+
+    <h2 class="text-center fw-bold mb-4">
+        Sponsorship Categories
+    </h2>
+
+    <div class="row g-4">
+
+        {% for package in sponsorship_packages %}
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow h-100 border-0 text-center">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ package.name }}
+                    </h4>
+
+                    <h3 class="text-danger">
+                        {{ package.range }}
+                    </h3>
+
+                    <button type="button" class="btn btn-outline-danger mt-3 select-package-btn" data-package-name="{{ package.name }}">
+                        Select Package
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="mt-5 card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+            <h3 class="fw-bold mb-3">Sponsorship Application</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Selected Package</label>
+                    <select class="form-select" name="package_name" id="package_name" required>
+                        <option value="">Choose a package</option>
+                        {% for package in sponsorship_packages %}
+                        <option value="{{ package.name }}">{{ package.name }} - {{ package.range }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Company Name</label>
+                        <input type="text" class="form-control" name="company_name" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Contact Person</label>
+                        <input type="text" class="form-control" name="contact_name" required>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Phone</label>
+                        <input type="text" class="form-control" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Message</label>
+                    <textarea class="form-control" name="message" rows="4" placeholder="Tell us how you'd like to support the event."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-danger">Proceed to Checkout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Benefits -->
+
+    <div class="mt-5">
+
+        <h2 class="text-center fw-bold mb-4">
+            Sponsorship Benefits
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <ul class="mb-0">
+
+                            <li>Brand visibility throughout the event</li>
+                            <li>Logo placement on promotional materials</li>
+                            <li>Media and social media exposure</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <ul class="mb-0">
+
+                            <li>Product exhibition and booth activation</li>
+                            <li>Direct audience engagement</li>
+                            <li>Recognition during the event ceremony</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CTA -->
+
+    <div class="text-center mt-5">
+
+        <h3 class="fw-bold">
+            Become a Valued Partner
+        </h3>
+
+        <p class="mb-4">
+            Request our sponsorship proposal and discover how your
+            organization can be part of Jos Xtreme Sports 2026.
+        </p>
+
+        <a href="#"
+           class="btn btn-danger btn-lg">
+            Request Sponsorship Package
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll('.select-package-btn').forEach(function(button) {
+        button.addEventListener('click', function () {
+            const packageName = this.getAttribute('data-package-name');
+            const select = document.getElementById('package_name');
+            if (select) {
+                select.value = packageName;
+            }
+        });
+    });
+</script>
+
+{% endblock %}

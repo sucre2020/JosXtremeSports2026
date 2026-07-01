@@ -1,0 +1,21 @@
+.hero{
+
+    min-height:90vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.65),
+            rgba(0,0,0,.65)
+        ),
+        url("../images/you-need-to-stay-committed.webp");
+        
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+}
