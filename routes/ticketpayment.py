@@ -61,8 +61,8 @@ def initialize_payment():
     )
 
     result = response.json()
-    print("Status Code:", response.status_code)
-    print("Paystack Response:", result)
+    # print("Status Code:", response.status_code)
+    # print("Paystack Response:", result)
 
     if result.get("status"):
         return redirect(result["data"]["authorization_url"])
@@ -93,8 +93,8 @@ def verify_payment():
     )
 
     result = response.json()
-    print("Status Code:", response.status_code)
-    print("Paystack Response:", result)
+    # print("Status Code:", response.status_code)
+    # print("Paystack Response:", result)
 
     if (
         result.get("status")
