@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Payment Failed | Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body text-center p-5">
+
+                    <div class="mb-4">
+                        <i class="bi bi-x-circle-fill text-danger" style="font-size: 5rem;"></i>
+                    </div>
+
+                    <h2 class="fw-bold text-danger mb-3">
+                        Payment Failed
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        Unfortunately, we could not confirm your payment.
+                        This may have happened because the payment was cancelled,
+                        interrupted, or was not successfully completed.
+                    </p>
+
+                    <div class="alert alert-warning text-start">
+                        <h5 class="fw-bold">Possible Reasons</h5>
+
+                        <ul class="mb-0">
+                            <li>You cancelled the payment.</li>
+                            <li>Your internet connection was interrupted.</li>
+                            <li>Your bank declined the transaction.</li>
+                            <li>The payment session expired.</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-3 mt-4">
+
+                       <p class="text-muted">
+                        We couldn't complete payment for your
+                        <strong>{{ session.ticket.ticket_type }}</strong>
+                        ticket(s). Please try again.
+                        </p>
+
+                        <a href="{{ url_for('home.index') }}"
+                           class="btn btn-outline-secondary">
+                            Return to Home
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

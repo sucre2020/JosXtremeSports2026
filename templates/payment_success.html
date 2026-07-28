@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Payment Successful | Jos Xtreme Sports 2026
+{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <div class="text-center">
+
+                        <div class="mb-4">
+                            <i class="bi bi-check-circle-fill text-success"
+                               style="font-size:5rem;"></i>
+                        </div>
+
+                        <h1 class="fw-bold text-success">
+                            Payment Successful!
+                        </h1>
+
+                        <p class="lead text-muted">
+                            Thank you for purchasing your ticket for
+                            <strong>Jos Xtreme Sports 2026.</strong>
+                        </p>
+
+                    </div>
+
+                    <hr>
+
+                    <h4 class="mb-3">
+                        Ticket Details
+                    </h4>
+
+                    <table class="table table-bordered">
+
+                        <tbody>
+
+                            <tr>
+                                <th width="35%">Ticket Number</th>
+                                <td>{{ ticket_number }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Reference</th>
+                                <td>{{ payment.reference }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Name</th>
+                                <td>
+                                    {{ payment.metadata.firstName }}
+                                    {{ payment.metadata.lastName }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Email</th>
+                                <td>{{ payment.customer.email }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Ticket Type</th>
+                                <td>{{ payment.metadata.ticket_type }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Quantity</th>
+                                <td>{{ payment.metadata.quantity }}</td>
+                            </tr>
+
+                            <tr>
+                                <th>Amount Paid</th>
+                                <td>
+                                    ₦{{ "{:,.2f}".format(payment.amount / 100) }}
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th>Status</th>
+                                <td>
+                                    <span class="badge bg-success">
+                                        {{ payment.status|capitalize }}
+                                    </span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="alert alert-success mt-4">
+
+                        <h5 class="fw-bold">
+                            What's Next?
+                        </h5>
+
+                        <ul class="mb-0">
+
+                            <li>Your ticket has been successfully reserved.</li>
+
+                            <li>
+                                Please keep your ticket number safe.
+                            </li>
+
+                            <li>
+                                Present your ticket number or QR code at the venue for entry.
+                            </li>
+
+                            <li>
+                                A confirmation email will be sent to your registered email address.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                    <!-- Future QR Code -->
+
+                    <!--
+                    <div class="text-center mt-4">
+
+                        <img src="{{ qr_code }}"
+                             class="img-fluid"
+                             style="max-width:220px;">
+
+                    </div>
+                    -->
+
+                    <div class="text-center mt-5">
+
+                        <a href="{{ url_for('ticket.ticket') }}"
+                           class="btn btn-outline-danger me-2">
+                            Buy Another Ticket
+                        </a>
+
+                        <a href="{{ url_for('index.index') }}"
+                           class="btn btn-danger">
+                            Return Home
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

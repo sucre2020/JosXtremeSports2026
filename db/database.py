@@ -13,6 +13,8 @@ db = client['xtreme']
 
 users_collection = db["users"]
 
+tickets_collection = db["tickets"]
+
 users_collection.create_index("username", unique=True)
 users_collection.create_index("email", unique=True)
 users_collection.create_index("phone_number", unique=True)

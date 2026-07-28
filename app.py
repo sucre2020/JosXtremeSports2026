@@ -7,6 +7,7 @@ from routes.logout import logout_bp
 from routes.ticket import ticket_bp
 from routes.sponsors import sponsors_bp
 from routes.about import about_bp
+from routes.ticketpayment import ticketpayment_bp
 import os
 
 app = Flask(__name__)
@@ -21,6 +22,7 @@ app.register_blueprint(sponsors_bp)
 app.register_blueprint(about_bp)
 app.register_blueprint(login_bp)
 app.register_blueprint(logout_bp)
+app.register_blueprint(ticketpayment_bp)
 
 if __name__ =="__main__":
     app.run(debug=True)

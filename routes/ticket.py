@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask import Blueprint, render_template, request, flash, redirect, url_for, session
 
 ticket_bp = Blueprint("ticket", __name__)
 
@@ -39,10 +39,20 @@ def ticket():
             return redirect(url_for("ticket.ticket"))
 
         total_amount = selected_ticket["price"] * quantity
-        flash(
-            f"{quantity} {selected_ticket['name']} ticket(s) selected. Total amount: #{total_amount:,}",
-            "success"
-        )
-        return redirect(url_for("ticket.ticket"))
+        # flash(
+        #     f"{quantity} {selected_ticket['name']} ticket(s) selected. Total amount: #{total_amount:,}",
+        #     "success"
+        # )
+        session["ticket"] = {
+            "firstName": request.form["firstName"],
+            "lastName": request.form["lastName"],
+            "email": request.form["email"],
+            "ticket_type": ticket_type,
+            "quantity": quantity,
+            "amount": total_amount
+        }
+        # return redirect(url_for("ticket.ticket"))
+        return redirect(url_for("ticketpayment.initialize_payment"))
+        
 
     return render_template("ticket.html", ticket_types=TICKET_TYPES)
